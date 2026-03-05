@@ -11,12 +11,25 @@ const contactSchema = z.object({
 
 const app = new Hono<{ Bindings: Env }>();
 
+type EmailPayload = {
+  to: string;
+  from: string;
+  subject: string;
+  text: string;
+};
+
+type EmailServiceBinding = {
+  send: (payload: EmailPayload) => Promise<unknown>;
+};
+
 app.post("/api/contact", zValidator("json", contactSchema), async (c) => {
   const data = c.req.valid("json");
   
   try {
     // Send email using the EMAILS service
-    await c.env.EMAILS.send({
+    const emailService = c.env.EMAILS as unknown as EmailServiceBinding;
+
+    await emailService.send({
       to: "chatrapathireddythigull@gmail.com",
       from: "noreply@yourdomain.com", // Must be a verified domain in production
       subject: `Portfolio Contact: ${data.subject}`,
