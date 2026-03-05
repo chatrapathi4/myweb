@@ -1,4 +1,5 @@
-import z from "zod";
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+import type { z } from "zod";
 
 /**
  * Types shared between the client and server go here.
